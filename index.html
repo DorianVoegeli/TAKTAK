@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsches Kreuzworträtsel mit Gruß</title>
+  <style>
+    :root {
+      --cell-size: 48px;
+      --bg: #f5f7fb;
+      --accent: #2c5cc5;
+      --text: #1f2937;
+      --block: #111827;
+      --ok: #0a7f39;
+      --warn: #b54708;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #eef2ff, #f8fafc);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .wrapper {
+      width: min(980px, 100%);
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      padding: 24px;
+    }
+
+    h1 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(7, var(--cell-size));
+      gap: 4px;
+      justify-content: start;
+    }
+
+    .cell {
+      width: var(--cell-size);
+      height: var(--cell-size);
+      border: 1px solid #c7d2fe;
+      border-radius: 6px;
+      text-transform: uppercase;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .cell:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .blocked {
+      width: var(--cell-size);
+      height: var(--cell-size);
+      background: var(--block);
+      border-radius: 6px;
+    }
+
+    .meta {
+      font-size: 0.95rem;
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 10px;
+      margin: 14px 0;
+      line-height: 1.45;
+    }
+
+    ol { padding-left: 22px; margin-top: 8px; }
+    li { margin-bottom: 10px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #334155;
+    }
+
+    #feedback {
+      margin-top: 12px;
+      font-weight: 700;
+      min-height: 1.2em;
+    }
+
+    #greeting {
+      margin-top: 8px;
+      font-size: 1.1rem;
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .grid { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <h1>Kreuzworträtsel auf Deutsch</h1>
+    <p>Löse das kleine Rätsel. Wenn alles stimmt, erscheint eine persönliche Grußbotschaft 🎉</p>
+
+    <div class="layout">
+      <section>
+        <div class="grid" id="grid" aria-label="Kreuzworträtsel"></div>
+        <div class="actions">
+          <button id="checkBtn">Lösung prüfen</button>
+          <button id="resetBtn" class="secondary">Zurücksetzen</button>
+        </div>
+        <p id="feedback" aria-live="polite"></p>
+        <p id="greeting" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <div class="meta">
+          <strong>Hinweis:</strong> Umlaute können als AE/OE/UE eingegeben werden.
+        </div>
+
+        <h2>Waagerecht</h2>
+        <ol>
+          <li><strong>1.</strong> Deutsche Hauptstadt (6)</li>
+          <li><strong>2.</strong> Das Gegenteil von „kalt“ (4)</li>
+          <li><strong>3.</strong> Tageszeit zwischen Morgen und Abend (7)</li>
+        </ol>
+
+        <h2>Senkrecht</h2>
+        <ol>
+          <li><strong>A.</strong> Gelbes Obst (6)</li>
+          <li><strong>B.</strong> 1 + 1 ergibt ... (4)</li>
+          <li><strong>C.</strong> Freundliche Begrüßung auf Deutsch (5)</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const template = [
+      ['1', '1', '1', '#', 'A', 'A', 'A'],
+      ['#', '#', '1', '#', 'A', '#', 'A'],
+      ['2', '2', '2', '2', 'A', '#', 'A'],
+      ['#', '#', '#', '#', '#', '#', 'A'],
+      ['3', '3', '3', '3', '3', '3', '3'],
+      ['#', '#', 'B', '#', '#', '#', 'C'],
+      ['#', '#', 'B', 'B', 'B', '#', 'C']
+    ];
+
+
+    const fullSolution = {
+      0:'B',1:'E',2:'R',4:'L',5:'I',6:'N',
+      9:'R',
+      14:'W',15:'A',16:'R',17:'M',18:'A',
+      25:'N',
+      28:'M',29:'I',30:'T',31:'T',32:'A',33:'G',34:'S',
+      37:'Z',41:'H',44:'W',45:'E',46:'I',48:'A'
+    };
+
+    const grid = document.getElementById('grid');
+    const feedback = document.getElementById('feedback');
+    const greeting = document.getElementById('greeting');
+
+    const inputs = [];
+    template.flat().forEach((cell, index) => {
+      if (cell === '#') {
+        const block = document.createElement('div');
+        block.className = 'blocked';
+        grid.appendChild(block);
+      } else {
+        const input = document.createElement('input');
+        input.className = 'cell';
+        input.maxLength = 1;
+        input.dataset.index = index;
+        input.dataset.tag = cell;
+        input.setAttribute('aria-label', `Feld ${index + 1}`);
+
+        input.addEventListener('input', (e) => {
+          e.target.value = e.target.value.toUpperCase().replace(/[^A-ZÄÖÜ]/g, '').slice(0, 1);
+          const next = inputs.find((el) => Number(el.dataset.index) > Number(input.dataset.index) && !el.disabled);
+          if (e.target.value && next) next.focus();
+        });
+
+        grid.appendChild(input);
+        inputs.push(input);
+      }
+    });
+
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      let wrong = 0;
+      inputs.forEach((input) => {
+        const idx = Number(input.dataset.index);
+        const expected = fullSolution[idx];
+        if (!expected) return;
+
+        const val = input.value
+          .toUpperCase()
+          .replace('Ä', 'A')
+          .replace('Ö', 'O')
+          .replace('Ü', 'U');
+
+        if (val === expected) {
+          input.style.background = '#dcfce7';
+        } else {
+          wrong += 1;
+          input.style.background = '#fee2e2';
+        }
+      });
+
+      if (wrong === 0) {
+        feedback.style.color = 'var(--ok)';
+        feedback.textContent = 'Perfekt gelöst!';
+        greeting.textContent = 'Herzliche Grüße! Ich wünsche dir einen wunderschönen Tag und viel Freude beim Rätseln. 🌟';
+      } else {
+        feedback.style.color = 'var(--warn)';
+        feedback.textContent = `Es sind noch ${wrong} Felder nicht korrekt.`;
+        greeting.textContent = '';
+      }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      inputs.forEach((input) => {
+        input.value = '';
+        input.style.background = '#fff';
+      });
+      feedback.textContent = '';
+      greeting.textContent = '';
+      inputs[0]?.focus();
+    });
+  </script>
+</body>
+</html>
